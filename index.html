@@ -29,7 +29,8 @@ async function downloadPortfolioPDF(){
   if(!photoRes.ok) throw new Error('ไม่พบไฟล์รูปถ่าย');
   const photo=await merged.embedJpg(await photoRes.arrayBuffer());
   const first=merged.getPages()[0],size=first.getSize();
-  const w=86,h=108,x=size.width-w-34,y=size.height-h-30;
+  // Keep the portrait in the top-right margin, above the headline, so it does not cover text.
+  const w=72,h=90,x=size.width-w-28,y=size.height-h-8;
   first.drawImage(photo,{x,y,width:w,height:h});
   for(const file of files){
    status.textContent='กำลังแนบ: '+file.label;
